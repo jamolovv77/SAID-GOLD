@@ -16,7 +16,7 @@ def _products(request):
     if sort=='expensive': qs=qs.order_by('-price')
     return qs
 def home(request): return render(request,'home.html',{'featured':Product.objects.filter(available=True,featured=True)[:8],'categories':Category.objects.all()})
-def shop(request): return render(request,'shop.html',{'products':_products(request),'categories':Category.objects.all()})
+def shop(request): return render(request,'shop.html',{'products':_products(request),'categories':Category.objects.all(),'purity_options':[375,585,750,916,958,999]})
 def product_detail(request,slug): return render(request,'product_detail.html',{'product':get_object_or_404(Product,slug=slug),'related':Product.objects.filter(available=True).exclude(slug=slug)[:4]})
 def cart(request):
     cart=request.session.get('cart',{}); products=Product.objects.filter(id__in=cart); rows=[]; total=0

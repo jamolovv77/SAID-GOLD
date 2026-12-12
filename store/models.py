@@ -1,7 +1,8 @@
 from django.db import models
 from django.urls import reverse
 class Category(models.Model):
-    name=models.CharField(max_length=80); slug=models.SlugField(unique=True)
+    name=models.CharField('Номи категория',max_length=80); slug=models.SlugField('Рамзи URL',unique=True); image=models.ImageField('Акси категория',upload_to='categories/',blank=True,help_text='Аксеро интихоб кун; он дар кортҳои категория нишон дода мешавад.')
+    class Meta: verbose_name='категория'; verbose_name_plural='Категорияҳо'
     def __str__(self): return self.name
 class Product(models.Model):
     GOLD_CHOICES=[('yellow','Yellow Gold'),('white','White Gold'),('rose','Rose Gold'),('mixed','Mixed Gold')]
