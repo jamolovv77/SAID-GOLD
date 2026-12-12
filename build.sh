@@ -2,4 +2,7 @@
 set -o errexit
 python -m pip install -r requirements.txt
 python manage.py migrate
+if [ -n "${DJANGO_SUPERUSER_USERNAME:-}" ] && [ -n "${DJANGO_SUPERUSER_PASSWORD:-}" ]; then
+    python manage.py bootstrap_admin
+fi
 python manage.py collectstatic --noinput
