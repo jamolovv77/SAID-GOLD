@@ -1,4 +1,6 @@
 import os
-from django.core.wsgi import get_wsgi_application
-os.environ.setdefault('DJANGO_SETTINGS_MODULE','saidgold.settings')
-application=get_wsgi_application()
+
+# Always use the real settings, even if the host still sets the old module name.
+os.environ["DJANGO_SETTINGS_MODULE"] = "server.settings"
+
+from server.wsgi import application  # noqa: E402,F401

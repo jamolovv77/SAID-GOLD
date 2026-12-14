@@ -1,22 +1,37 @@
+databases:
+  - name: saidgold-store-db
+    databaseName: saidgold
+    user: saidgold_user
+    plan: free
+    region: frankfurt
+
 services:
   - type: web
-    name: said-gold
+    name: saidgold-store
     runtime: python
-    buildCommand: "pip install -r requirements.txt && bash build.sh"
-    startCommand: "gunicorn saidgold.wsgi:application"
+    plan: free
+    region: frankfurt
+    buildCommand: bash build.sh
+    startCommand: gunicorn server.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
-      - key: SECRET_KEY
-        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.14.7
       - key: DEBUG
         value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
       - key: ALLOWED_HOSTS
-        value: ".onrender.com"
-      - key: WHATSAPP_NUMBER
-        value: "918701001"
+        value: .onrender.com
       - key: DATABASE_URL
         fromDatabase:
-          name: said-gold-db
+          name: saidgold-store-db
           property: connectionString
-databases:
-  - name: said-gold-db
-    plan: free
+      # Asked for in the Render dashboard on first deploy (never stored in git).
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: SITE_TELEGRAM
+        sync: false
+      - key: SITE_INSTAGRAM
+        sync: false
